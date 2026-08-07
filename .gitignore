@@ -1,0 +1,23 @@
+# Runtime/temp/cache - no need to backup
+cache/
+logs/
+audio_cache/
+image_cache/
+state-snapshots/
+hermes-agent/
+__pycache__/
+*.pyc
+*.lock
+interrupt_debug.log
+auth.json
+auth.lock
+bin/
+lsp/
+pastes/
+checkpoints/
+cron/output/
+pairing/
+models_dev_cache.json
+ollama_cloud_models_cache.json
+config.yaml.bak.*
+*.tar.gz

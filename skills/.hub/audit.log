@@ -1,0 +1,4 @@
+2026-07-13T07:59:24Z INSTALL ai-paper-writer clawhub:community safe sha256:4963cce805d39b94
+2026-07-13T08:00:08Z BLOCKED academic-paper clawhub:community dangerous 13_findings
+2026-07-13T08:00:56Z INSTALL academic-literature-review clawhub:community safe sha256:26a7a8f22bd5949a
+2026-07-13T08:01:20Z INSTALL academic-literature-review-assistant clawhub:community safe sha256:a004ce0d9900a69a
