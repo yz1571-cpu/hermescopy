@@ -298,6 +298,113 @@ Launch scripts with `background=true, notify_on_complete=true` and **STOP pollin
 3. **NEVER** do periodic polling loops (wait 60s, check, wait 60s, check...). This burns thousands of tokens per cycle.
 4. When user says "挂机", "我睡觉了", or "别烧token" — set up the pipeline with `notify_on_complete=true` and WAIT for the automatic notification. Do NOT burn tokens on periodic status checks.
 
+## Dual-Write Backup (iPhone→Local+USB simultaneously)
+
+**PREREQUISITE: Run `chkdsk E:` (read-only, no /F) FIRST.** If it reports ANY filesystem problems, DO NOT dual-write. Writing to corrupted exFAT causes **ongoing data loss** — not only do new writes vanish, but previously-written files also disappear. Observed Aug 2026: robocopy had successfully placed 2060 files on USB, then dual-write script started and the count dropped to 40 (previous files vanished during concurrent corrupted writes).
+
+When USB is healthy and user wants redundancy ("本地也备份", "免得再出问题"), write each file to BOTH local disk AND USB from iPhone:
+
+```powershell
+$destNSD = $shell.Namespace($DestDirD)  # D:\\iPhone_Photos\\$year
+$destNSE = $shell.Namespace($DestDirE)  # E:\\iPhone_Photos\\$year
+foreach ($file in $toCopy) {
+    $destNSD.CopyHere($file, 0x14)  # local first (faster)
+    $destNSE.CopyHere($file, 0x14)  # USB second
+}
+```
+
+Key design:
+- Existing-file scan merges BOTH locations so dedup works correctly
+- ~50% slower than single-write but protects against USB data loss
+- If local backup already exists on D:, use robocopy to sync to USB first (much faster than MTP):
+  ```
+  robocopy "D:\iPhone_Photos" "E:\iPhone_Photos" /E /MT:8 /R:1 /W:1 /NP /NFL /NDL
+  ```
+- Run robocopy as background process, launch iPhone dual-write in parallel (MTP→D only, robocopy→D→E)
+- Actually both can run since robocopy only touches filesystem, not MTP
+
+**D:-only fallback** (`ip_d_only.ps1`): When USB is corrupted/unreliable, copy iPhone→D: only. Same script structure but single `$destNS.CopyHere($file, 0x14)` to D: path. After completion: `chkdsk E: /F` → verify USB → `robocopy D→E` to sync. This is the **recommended first approach** when USB health is unknown — safer than dual-write, and robocopy at the end is fast (filesystem copy, not MTP).
+
+**Per-year subfolders on D:**: Script creates `D:\iPhone_Photos\$year\` (e.g. `D:\iPhone_Photos\2026\`, `D:\iPhone_Photos\2025\`) matching the USB structure. Existing-file scan uses `-Recurse` on the year dir.
+
+## exFAT USB Data Loss (CRITICAL)
+
+**exFAT is fragile — "safe eject" does NOT guarantee data integrity.** Observed: 5696 files vanished from USB despite proper ejection. Symptoms:
+- Folders exist but are completely empty (`total 0` via `ls -la`)
+- System files (`.backupData`, `System Volume Information`) remain untouched
+- `skip_2025.json` still has 5696 entries but USB has 0 files → stale skip list
+
+**Diagnosis**: `skip_list.json` claims N files exist, but `find /e/iPhone_Photos/ -type f | wc -l` returns 0 or far fewer. Run `chkdsk E:` (without /F) to check — look for "位图时间损坏" (bitmap timestamp corruption) or "Windows has found problems with the file system".
+
+**Repair: `chkdsk E: /F`** fixes exFAT bitmap corruption in ~1-2 min on a 1TB drive. **ALWAYS run this BEFORE writing new data to a corrupted USB.** After repair, verify stability: write a test file, check it persists across two `find` calls.
+
+**Prevention**:
+1. Always maintain local backup (D: drive) alongside USB — dual-write pattern
+2. After ejecting USB, verify file count before trusting it
+3. Consider NTFS for USB if only used on Windows (journaling = more robust)
+4. Never dual-write to a potentially corrupted USB — diagnose and repair FIRST
+
+**Hardware-level flash failure (chkdsk cannot fix)**: If data keeps disappearing AFTER chkdsk /F repair, the flash memory is dying. Symptoms:
+- `FOUND.000` folder keeps reappearing after each chkdsk run (repeated filesystem repairs = recurring corruption)
+- Write test passes, but files vanish after eject/replug
+- chkdsk reports "已修复" but the problem recurs within minutes/hours
+- Data confirmed present by robocopy (e.g. 6329 files / 9.6GB), then empty again after safe eject and replug
+
+**Test: write → eject → replug → verify.** If files vanish, the drive is dead. No software fix exists.
+
+**Fix: Abandon the drive. Switch to NTFS external HDD.** Observed: Seagate Basic 2TB NTFS external HDD worked perfectly — 10.8GB in 39 min at 48MB/s, data stable across eject/replug. NTFS journaling + mechanical/SSD storage eliminates flash wear issues. Flash drives with failing controllers cannot be repaired by software.
+
+**Detection via wmic**: `wmic logicaldisk get DeviceID,FileSystem,FreeSpace,Size,VolumeName` — confirms NTFS filesystem and available space. External HDDs typically show as larger drives (1-4TB) vs flash drives (64-256GB).
+
+**Robocopy to external HDD**: Same command works, just different drive letter:
+```
+robocopy "D:\iPhone_Photos" "F:\iPhone_Photos" /E /MT:8 /R:1 /W:1 /NP /NFL /NDL
+```
+Robocopy exit code 1 = "files copied" (normal). Speed: ~48MB/s on USB 3.0 HDD vs ~2-3MB/s on flash drive.
+
+**Recovery workflow when USB is corrupted** (session-tested Aug 2026 × 2, confirmed working):
+1. **Kill any dual-write script** — writing to corrupted exFAT causes more data loss
+2. **Switch to D:-only copy** from iPhone (`ip_d_only.ps1`): single `$destNS.CopyHere($file, 0x14)` to D: path. Per-year folders (`D:\iPhone_Photos\2026\`, `D:\iPhone_Photos\2025\`, etc.). Dedup scan uses `-Recurse` on D: root to cover both new year folders AND old `_a` suffix folders from previous backups (e.g. `201906_a`, `202002_a`).
+3. **Run `chkdsk E: /F`** in background to repair the filesystem (~1-2 min on 1TB)
+4. **Verify USB stability** — write a test file, `find` it twice to confirm persistence
+5. **Robocopy D:→E:** to sync everything (run as background, notify_on_complete):
+   ```
+   robocopy "D:\iPhone_Photos" "E:\iPhone_Photos" /E /MT:8 /R:1 /W:1 /NP /NFL /NDL
+   ```
+   Can be started **in parallel** with iPhone→D: copy — robocopy only touches filesystem, not MTP, so no conflict. Robocopy exit code 1 = "files copied" (not error).
+6. **Save progress file** (`C:\Users\china\iphone_backup_progress.txt`) with D: total files/GB, E: files/GB, and the robocopy command for next session.
+7. If USB needs to be ejected mid-sync: kill robocopy → safe-eject. Next time: just re-run the same robocopy command (auto-skips existing files).
+
+## Validated Full-Backup Workflow (Session Aug 2026)
+
+**Complete pipeline, tested end-to-end with 47,842 files / 70.2GB, zero failures:**
+
+1. **iPhone → D: (local)**: `ip_d_only.ps1` background script, per-year folders (`D:\iPhone_Photos\2026\`, `2025\`, etc.), ~137 min for full library
+2. **D: → External HDD (F:)**: `robocopy "D:\iPhone_Photos" "F:\iPhone_Photos" /E /MT:8 /R:1 /W:1 /NP /NFL /NDL` — 17 min for 56.8GB incremental
+3. **Verify**: Per-folder count comparison (all 26 folders matching), then total count + size match: `D盘: N files, X GB` vs `F盘: N files, X GB`
+4. **Eject + replug + re-verify**: Confirms drive hardware is stable before trusting the backup
+5. **Save progress file**: `C:\Users\china\iphone_backup_progress.txt` with file counts, sizes, robocopy command
+
+**Robocopy notes:**
+- Exit code 1 = "files copied" (normal, not error)
+- Exit code 0 = "no files to copy" (all already exist)
+- `/NP /NFL /NDL` suppresses per-file output (essential for 47K+ files — otherwise output is 400KB+)
+- `/MT:8` = 8 parallel threads, optimal for HDD write speed (~48MB/s on USB 3.0)
+
+**Eject pattern:**
+```powershell
+Get-WmiObject Win32_Volume | Where-Object { $_.DriveLetter -eq 'F:' } | ForEach-Object { $_.DriveLetter = $null; $_.Put() | Out-Null }
+```
+The "access denied" error on `.Put()` is cosmetic — the drive still unmounts successfully. User can physically unplug after.
+
+**Mixed folder naming on D:**: Old backups use `_a`/`_b` suffix (`201906_a`, `202107_a`), new copies use plain year names (`2026`, `2025`). The `-Recurse` dedup scan handles both correctly since it matches by filename, not folder name.
+
+**Recovery when skip list is stale**:
+- Do NOT use stale `skip_list.json` — scan actual disk instead
+- `Get-ChildItem $DestDir -File -Recurse` correctly returns 0 if empty
+- If local D: backup exists, robocopy to USB first (fast), then resume iPhone copy for remaining
+- Per-year skip files (`skip_2025.json`, `skip_2024.json`) should be deleted or rebuilt after data loss
+
 ## Pitfalls
 
 - **Chinese folder names break PowerShell via bash**: `powershell -Command "Get-ChildItem 'E:\我的照片'"` produces garbled output and silent failures when run from bash (encoding mismatch). `powershell -File` with a .ps1 file also fails if the script references Chinese paths inline via `-Command`. **Fix**: For any file operation on Chinese-named folders (我的照片, 我的视频, 我的通讯录), write a **Python script** instead. Python handles Unicode paths natively: `Path(r"E:\\我的照片").iterdir()` works correctly. Use `python script.py` from bash. PowerShell is fine for English paths (iPhone_Photos, D:\\, etc.).

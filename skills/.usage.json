@@ -55,14 +55,14 @@
     "archived_at": null,
     "created_at": "2026-08-06T16:32:11.384710+00:00",
     "created_by": "agent",
-    "last_patched_at": null,
-    "last_used_at": null,
-    "last_viewed_at": null,
-    "patch_count": 0,
+    "last_patched_at": "2026-08-09T13:44:44.319167+00:00",
+    "last_used_at": "2026-08-09T13:41:59.573544+00:00",
+    "last_viewed_at": "2026-08-09T13:41:59.540270+00:00",
+    "patch_count": 6,
     "pinned": false,
     "state": "active",
-    "use_count": 0,
-    "view_count": 0
+    "use_count": 11,
+    "view_count": 11
   },
   "android-device-diagnosis": {
     "archived_at": null,
@@ -81,14 +81,14 @@
     "archived_at": null,
     "created_at": "2026-08-06T16:16:09.881666+00:00",
     "created_by": "agent",
-    "last_patched_at": null,
-    "last_used_at": "2026-08-07T03:51:09.148452+00:00",
-    "last_viewed_at": "2026-08-07T03:51:09.133448+00:00",
-    "patch_count": 0,
+    "last_patched_at": "2026-08-09T13:31:09.249672+00:00",
+    "last_used_at": "2026-08-09T13:30:43.175161+00:00",
+    "last_viewed_at": "2026-08-09T13:30:43.123596+00:00",
+    "patch_count": 21,
     "pinned": false,
     "state": "active",
-    "use_count": 1,
-    "view_count": 1
+    "use_count": 29,
+    "view_count": 29
   },
   "android-reverse-engineering": {
     "archived_at": null,
@@ -407,13 +407,13 @@
     "created_at": "2026-07-22T01:40:51.271937+00:00",
     "created_by": null,
     "last_patched_at": null,
-    "last_used_at": null,
-    "last_viewed_at": null,
+    "last_used_at": "2026-08-08T07:22:23.609224+00:00",
+    "last_viewed_at": "2026-08-08T07:22:23.595550+00:00",
     "patch_count": 0,
     "pinned": false,
     "state": "active",
-    "use_count": 0,
-    "view_count": 0
+    "use_count": 1,
+    "view_count": 1
   },
   "database-diagnostic-tool": {
     "archived_at": null,
@@ -446,13 +446,26 @@
     "created_at": "2026-08-06T11:21:00.251734+00:00",
     "created_by": "agent",
     "last_patched_at": "2026-08-06T11:21:37.723774+00:00",
-    "last_used_at": null,
-    "last_viewed_at": null,
+    "last_used_at": "2026-08-09T12:43:17.350407+00:00",
+    "last_viewed_at": "2026-08-09T12:43:17.316741+00:00",
     "patch_count": 1,
     "pinned": false,
     "state": "active",
-    "use_count": 0,
-    "view_count": 0
+    "use_count": 1,
+    "view_count": 1
+  },
+  "device-manager-app": {
+    "archived_at": null,
+    "created_at": "2026-08-09T08:34:42.286551+00:00",
+    "created_by": "agent",
+    "last_patched_at": "2026-08-09T13:43:50.692122+00:00",
+    "last_used_at": "2026-08-09T13:44:44.082727+00:00",
+    "last_viewed_at": "2026-08-09T13:44:44.051127+00:00",
+    "patch_count": 3,
+    "pinned": false,
+    "state": "active",
+    "use_count": 6,
+    "view_count": 6
   },
   "document-fact-checking": {
     "archived_at": null,
@@ -602,13 +615,26 @@
     "created_at": "2026-06-10T01:34:29.383754+00:00",
     "created_by": null,
     "last_patched_at": "2026-07-13T06:31:49.802798+00:00",
-    "last_used_at": "2026-07-23T08:52:40.481216+00:00",
-    "last_viewed_at": "2026-07-23T08:52:40.466704+00:00",
+    "last_used_at": "2026-08-07T08:02:20.757018+00:00",
+    "last_viewed_at": "2026-08-07T08:02:20.743494+00:00",
     "patch_count": 1,
     "pinned": false,
     "state": "active",
-    "use_count": 4,
-    "view_count": 4
+    "use_count": 5,
+    "view_count": 5
+  },
+  "goal-driven": {
+    "archived_at": null,
+    "created_at": "2026-08-08T07:30:45.518271+00:00",
+    "created_by": null,
+    "last_patched_at": null,
+    "last_used_at": "2026-08-08T07:30:45.529989+00:00",
+    "last_viewed_at": "2026-08-08T07:30:45.518271+00:00",
+    "patch_count": 0,
+    "pinned": false,
+    "state": "active",
+    "use_count": 1,
+    "view_count": 1
   },
   "godmode": {
     "archived_at": null,
@@ -641,13 +667,13 @@
     "created_at": "2026-06-10T01:34:29.414885+00:00",
     "created_by": null,
     "last_patched_at": null,
-    "last_used_at": "2026-07-13T06:27:40.342118+00:00",
-    "last_viewed_at": "2026-07-13T06:27:40.321095+00:00",
+    "last_used_at": "2026-08-08T07:47:43.318813+00:00",
+    "last_viewed_at": "2026-08-08T07:47:43.301970+00:00",
     "patch_count": 0,
     "pinned": false,
     "state": "active",
-    "use_count": 1,
-    "view_count": 1
+    "use_count": 2,
+    "view_count": 2
   },
   "hermes-agent": {
     "archived_at": null,
@@ -661,6 +687,19 @@
     "state": "active",
     "use_count": 17,
     "view_count": 17
+  },
+  "hermes-profile-backup": {
+    "archived_at": null,
+    "created_at": "2026-08-07T08:04:49.978527+00:00",
+    "created_by": "agent",
+    "last_patched_at": "2026-08-07T08:05:14.173099+00:00",
+    "last_used_at": "2026-08-11T02:25:12.307045+00:00",
+    "last_viewed_at": "2026-08-11T02:25:12.276410+00:00",
+    "patch_count": 1,
+    "pinned": false,
+    "state": "active",
+    "use_count": 2,
+    "view_count": 2
   },
   "himalaya": {
     "archived_at": null,
@@ -757,14 +796,14 @@
     "archived_at": null,
     "created_at": "2026-07-25T03:04:37.642463+00:00",
     "created_by": "agent",
-    "last_patched_at": "2026-08-04T04:10:22.443641+00:00",
-    "last_used_at": "2026-08-04T04:59:10.918120+00:00",
-    "last_viewed_at": "2026-08-04T04:59:10.906472+00:00",
-    "patch_count": 39,
+    "last_patched_at": "2026-08-07T12:55:11.530671+00:00",
+    "last_used_at": "2026-08-07T12:54:50.732404+00:00",
+    "last_viewed_at": "2026-08-07T12:54:50.718395+00:00",
+    "patch_count": 46,
     "pinned": false,
     "state": "active",
-    "use_count": 44,
-    "view_count": 44
+    "use_count": 56,
+    "view_count": 56
   },
   "iphone-photo-extract": {
     "archived_at": "2026-07-25T03:33:24.467583+00:00",
@@ -1057,39 +1096,39 @@
     "created_at": "2026-07-25T03:48:46.464294+00:00",
     "created_by": "agent",
     "last_patched_at": "2026-08-04T03:56:36.997435+00:00",
-    "last_used_at": "2026-08-04T04:58:25.337393+00:00",
-    "last_viewed_at": "2026-08-04T04:58:25.316066+00:00",
+    "last_used_at": "2026-08-07T12:18:39.176509+00:00",
+    "last_viewed_at": "2026-08-07T12:18:39.161522+00:00",
     "patch_count": 7,
     "pinned": false,
     "state": "active",
-    "use_count": 17,
-    "view_count": 17
+    "use_count": 22,
+    "view_count": 22
   },
   "multi-device-remote-control": {
     "archived_at": null,
     "created_at": "2026-07-28T06:45:29.962754+00:00",
     "created_by": null,
     "last_patched_at": "2026-07-28T07:39:29.907322+00:00",
-    "last_used_at": "2026-08-06T16:30:54.390402+00:00",
-    "last_viewed_at": "2026-08-06T16:30:54.375705+00:00",
+    "last_used_at": "2026-08-09T00:47:26.535607+00:00",
+    "last_viewed_at": "2026-08-09T00:47:26.520908+00:00",
     "patch_count": 5,
     "pinned": false,
     "state": "active",
-    "use_count": 15,
-    "view_count": 15
+    "use_count": 16,
+    "view_count": 16
   },
   "mumu-emulator-adb": {
     "archived_at": null,
     "created_at": "2026-07-28T13:27:00.592700+00:00",
     "created_by": null,
     "last_patched_at": null,
-    "last_used_at": "2026-08-07T03:51:10.167732+00:00",
-    "last_viewed_at": "2026-08-07T03:51:10.151727+00:00",
+    "last_used_at": "2026-08-09T08:32:08.741154+00:00",
+    "last_viewed_at": "2026-08-09T08:32:08.723072+00:00",
     "patch_count": 0,
     "pinned": false,
     "state": "active",
-    "use_count": 3,
-    "view_count": 3
+    "use_count": 5,
+    "view_count": 5
   },
   "nano-pdf": {
     "archived_at": null,
@@ -1720,26 +1759,52 @@
     "created_at": "2026-06-05T03:07:14.818435+00:00",
     "created_by": "agent",
     "last_patched_at": "2026-08-02T15:22:58.711490+00:00",
-    "last_used_at": "2026-08-06T12:32:26.864126+00:00",
-    "last_viewed_at": "2026-08-06T12:32:26.851127+00:00",
+    "last_used_at": "2026-08-09T08:08:33.969796+00:00",
+    "last_viewed_at": "2026-08-09T08:08:33.949971+00:00",
     "patch_count": 7,
     "pinned": false,
     "state": "active",
-    "use_count": 16,
-    "view_count": 16
+    "use_count": 18,
+    "view_count": 18
   },
   "windows-disk-management": {
     "archived_at": null,
     "created_at": "2026-07-28T03:03:38.398955+00:00",
     "created_by": null,
     "last_patched_at": "2026-07-28T05:19:18.705451+00:00",
-    "last_used_at": "2026-07-28T05:18:55.345345+00:00",
-    "last_viewed_at": "2026-07-28T05:18:55.331833+00:00",
+    "last_used_at": "2026-08-07T12:53:55.465445+00:00",
+    "last_viewed_at": "2026-08-07T12:53:55.452446+00:00",
     "patch_count": 2,
     "pinned": false,
     "state": "active",
-    "use_count": 5,
-    "view_count": 5
+    "use_count": 6,
+    "view_count": 6
+  },
+  "windows-performance-tuning": {
+    "archived_at": null,
+    "created_at": "2026-08-09T07:58:56.632865+00:00",
+    "created_by": "agent",
+    "last_patched_at": null,
+    "last_used_at": null,
+    "last_viewed_at": null,
+    "patch_count": 0,
+    "pinned": false,
+    "state": "active",
+    "use_count": 0,
+    "view_count": 0
+  },
+  "windows-system-tuning": {
+    "archived_at": null,
+    "created_at": "2026-08-09T08:11:09.959391+00:00",
+    "created_by": "agent",
+    "last_patched_at": null,
+    "last_used_at": null,
+    "last_viewed_at": null,
+    "patch_count": 0,
+    "pinned": false,
+    "state": "active",
+    "use_count": 0,
+    "view_count": 0
   },
   "writing-plans": {
     "archived_at": null,
