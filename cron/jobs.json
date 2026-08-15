@@ -1,0 +1,45 @@
+{
+  "jobs": [
+    {
+      "id": "ab56e4a115bc",
+      "name": "weekly-github-sync",
+      "prompt": "Run the script /root/sync_to_github.sh to sync all Hermes skills, memories, cron configs, and config.yaml to the GitHub repo https://github.com/yz1571-cpu/hermescopy. Execute the script via terminal and report the result. If push fails due to network, just report it \u2014 it will retry next week.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 3 * * 1",
+        "display": "0 3 * * 1"
+      },
+      "schedule_display": "0 3 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-15T02:58:20.617802+00:00",
+      "next_run_at": "2026-08-17T03:00:00+00:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "profile": null
+    }
+  ],
+  "updated_at": "2026-08-15T02:58:20.643890+00:00"
+}
